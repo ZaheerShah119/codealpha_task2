@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile — SocialConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <button class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <a href="feed.html" class="nav-logo">
+                    <i class="fas fa-share-nodes"></i>
+                    <span>SocialConnect</span>
+                </a>
+            </div>
+            <div class="nav-right">
+                <a href="feed.html" class="nav-icon" title="Home">
+                    <i class="fas fa-home"></i>
+                </a>
+                <a href="profile.html" class="nav-icon active" title="Profile">
+                    <i class="fas fa-user"></i>
+                </a>
+                <button class="nav-icon" onclick="api.logout()" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+        <a href="feed.html"><i class="fas fa-home"></i> Feed</a>
+        <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+        <a href="#" onclick="api.logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+
+    <!-- Profile Content -->
+    <main class="profile-page">
+        <div class="profile-wrapper">
+            <!-- Cover & Avatar -->
+            <div class="profile-cover" id="profileCover">
+                <div class="profile-avatar-wrapper">
+                    <img src="" alt="Avatar" id="profileAvatar" class="profile-main-avatar">
+                </div>
+            </div>
+
+            <!-- Profile Info -->
+            <div class="profile-info">
+                <div class="profile-info-left">
+                    <h1 id="profileFullName">Loading...</h1>
+                    <p class="profile-handle" id="profileUsername">@loading</p>
+                    <p class="profile-bio" id="profileBio"></p>
+                    <div class="profile-meta" id="profileMeta"></div>
+                </div>
+                <div class="profile-info-right" id="profileActions"></div>
+            </div>
+
+            <!-- Profile Stats -->
+            <div class="profile-stats-bar">
+                <div class="profile-stat-item">
+                    <strong id="profilePostsCount">0</strong>
+                    <span>Posts</span>
+                </div>
+                <div class="profile-stat-item">
+                    <strong id="profileFollowersCount">0</strong>
+                    <span>Followers</span>
+                </div>
+                <div class="profile-stat-item">
+                    <strong id="profileFollowingCount">0</strong>
+                    <span>Following</span>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="profile-tabs">
+                <button class="profile-tab active" onclick="switchTab('posts')">
+                    <i class="fas fa-th"></i> Posts
+                </button>
+                <button class="profile-tab" onclick="switchTab('followers')">
+                    <i class="fas fa-users"></i> Followers
+                </button>
+                <button class="profile-tab" onclick="switchTab('following')">
+                    <i class="fas fa-user-friends"></i> Following
+                </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="profile-tab-content active" id="tab-posts">
+                <div id="profilePosts">
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading posts...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-tab-content" id="tab-followers">
+                <div class="followers-grid" id="followersList"></div>
+            </div>
+
+            <div class="profile-tab-content" id="tab-following">
+                <div class="followers-grid" id="followingList"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-overlay" onclick="closeEditModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Profile</h2>
+                <button onclick="closeEditModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group profile-pic-upload">
+    <label>Profile Picture</label>
+    <div class="pic-upload-wrapper">
+        <img id="previewAvatar" src="" alt="Preview" class="pic-preview">
+        <label for="editAvatarInput" class="pic-upload-btn">
+            <i class="fas fa-camera"></i> Change Photo
+        </label>
+        <input type="file" id="editAvatarInput" accept="image/*" hidden>
+    </div>
+</div>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="editFullName" placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label>Bio</label>
+                    <textarea id="editBio" placeholder="Write something about yourself..." rows="3" maxlength="200"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="editLocation" placeholder="Your location">
+                </div>
+                <div class="form-group">
+                    <label>Website</label>
+                    <input type="url" id="editWebsite" placeholder="https://yourwebsite.com">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeEditModal()">Cancel</button>
+                <button class="btn-save" onclick="saveProfile()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

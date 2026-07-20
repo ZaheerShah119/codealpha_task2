@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialConnect — Connect, Share, Inspire</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div class="landing-page">
+        <!-- Navigation -->
+        <nav class="landing-nav">
+            <div class="landing-nav-container">
+                <div class="landing-logo">
+                    <i class="fas fa-share-nodes"></i>
+                    <span>SocialConnect</span>
+                </div>
+                <div class="landing-nav-links">
+                    <a href="#features">Features</a>
+                    <a href="#about">About</a>
+                    <a href="login.html" class="nav-login-btn">Login</a>
+                    <a href="register.html" class="nav-signup-btn">Sign Up</a>
+                </div>
+                <button class="landing-hamburger" onclick="toggleLandingMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <div class="landing-mobile-menu" id="landingMobileMenu">
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Sign Up</a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge"> Welcome to the future of social networking</div>
+                    <h1>Connect with the <span class="gradient-text">World Around You</span></h1>
+                    <p>Share your moments, follow inspiring people, and build meaningful connections on the most modern social platform.</p>
+                    <div class="hero-buttons">
+                        <a href="register.html" class="hero-btn primary-btn">
+                            <i class="fas fa-rocket"></i> Get Started Free
+                        </a>
+                        <a href="#features" class="hero-btn secondary-btn">
+                            <i class="fas fa-play-circle"></i> Learn More
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <h3>10K+</h3>
+                            <p>Active Users</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>50K+</h3>
+                            <p>Posts Shared</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>100K+</h3>
+                            <p>Connections</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="floating-card card-1">
+                        <img src="C:\Users\dell\Pictures\dddd\WhatsApp Image 2024-12-30 at 4.57.05 PM.jpeg" alt="">
+                        <div>
+                            <h4>Zaheer Shah</h4>
+                            <p>Just posted a new photo! 📸</p>
+                        </div>
+                    </div>
+                    <div class="floating-card card-2">
+                        <div class="notification-icon"><i class="fas fa-heart"></i></div>
+                        <span>Ahmad Like your video ❤️</span>
+                    </div>
+                    <div class="floating-card card-3">
+                        <div class="notification-icon"><i class="fas fa-user-plus"></i></div>
+                        <span>5 new followers today!</span>
+                    </div>
+                    <div class="hero-phone">
+                        <div class="phone-screen">
+                            <div class="phone-header">
+                                <i class="fas fa-share-nodes"></i> SocialConnect
+                            </div>
+                            <div class="phone-post">
+                                <div class="phone-post-header">
+                                    <div class="phone-avatar"></div>
+                                    <div class="phone-lines">
+                                        <div class="phone-line short"></div>
+                                        <div class="phone-line shorter"></div>
+                                    </div>
+                                </div>
+                                <div class="phone-image"></div>
+                                <div class="phone-actions">
+                                    <i class="fas fa-heart"></i>
+                                    <i class="fas fa-comment"></i>
+                                    <i class="fas fa-share"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section" id="features">
+            <div class="section-header">
+                <span class="section-badge">Features</span>
+                <h2>Everything You Need to <span class="gradient-text">Stay Connected</span></h2>
+                <p>Powerful features designed for the modern social experience</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-user-circle"></i></div>
+                    <h3>User Profiles</h3>
+                    <p>Create your personalized profile with bio, avatar, and showcase your best content.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-images"></i></div>
+                    <h3>Share Posts</h3>
+                    <p>Share your thoughts, photos, and moments with your followers and the world.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Like & Comment</h3>
+                    <p>Engage with content through likes and meaningful comments.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-user-friends"></i></div>
+                    <h3>Follow System</h3>
+                    <p>Follow people you admire and build your own community of followers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-search"></i></div>
+                    <h3>Search & Discover</h3>
+                    <p>Find new people, trending posts, and interesting content to explore.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Secure & Private</h3>
+                    <p>Your data is encrypted and protected with industry-standard security.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section" id="about">
+            <div class="about-container">
+                <div class="about-image">
+                    <div class="about-graphic">
+                        <div class="circle circle-1"></div>
+                        <div class="circle circle-2"></div>
+                        <div class="circle circle-3"></div>
+                        <div class="about-icon-center">
+                            <i class="fas fa-share-nodes"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <span class="section-badge">About Us</span>
+                    <h2>Built for <span class="gradient-text">Real Connections</span></h2>
+                    <p>SocialConnect is a modern social media platform built with passion. Our mission is to create a space where people can genuinely connect, share, and inspire each other.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Real-time interactions</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Modern and responsive design</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Privacy-focused platform</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Built with MERN Stack</span>
+                        </div>
+                    </div>
+                    <a href="register.html" class="hero-btn primary-btn">
+                        <i class="fas fa-arrow-right"></i> Join Now
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="landing-footer">
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <div class="landing-logo">
+                        <i class="fas fa-share-nodes"></i>
+                        <span>SocialConnect</span>
+                    </div>
+                    <p>Connect, Share, Inspire — The modern social platform.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="#features">Features</a>
+                    <a href="#about">About</a>
+                    <a href="login.html">Login</a>
+                    <a href="register.html">Sign Up</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Connect</h4>
+                    <a href="#">GitHub</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">Twitter</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Copyright © 2026 All Rights Reserved. Developed by Zaheer Shah. Powered by <a href="https://www.codealpha.tech/" target="_blank">Codealpha</a></p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function toggleLandingMenu() {
+            document.getElementById('landingMobileMenu').classList.toggle('active');
+        }
+
+        if (localStorage.getItem('token')) {
+            window.location.href = 'feed.html';
+        }
+    </script>
+</body>
+</html>

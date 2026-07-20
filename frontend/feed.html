@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feed — SocialConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Navbar -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <button class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <a href="feed.html" class="nav-logo">
+                    <i class="fas fa-share-nodes"></i>
+                    <span>SocialConnect</span>
+                </a>
+            </div>
+
+            <div class="nav-center">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search people...">
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <a href="feed.html" class="nav-icon active" title="Home">
+                    <i class="fas fa-home"></i>
+                </a>
+                <a href="profile.html" class="nav-icon" title="Profile">
+                    <i class="fas fa-user"></i>
+                </a>
+                <button class="nav-icon" onclick="api.logout()" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+                <img src="" alt="Avatar" class="nav-avatar" id="navAvatar" 
+                     onclick="window.location.href='profile.html'">
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="feed-main">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-profile">
+                   <div class="avatar-upload-wrapper">
+                  <img src="" alt="Avatar" id="sidebarAvatar" class="sidebar-avatar">
+                 <label for="sidebarAvatarInput" class="avatar-upload-icon" title="Change Photo">
+             <i class="fas fa-camera"></i>
+              </label>
+                <input type="file" id="sidebarAvatarInput" accept="image/*" hidden>
+              </div>
+               <h3 id="sidebarFullName" onclick="window.location.href='profile.html'" style="cursor:pointer;">Loading...</h3>
+              <p id="sidebarUsername">@loading</p>
+                <div class="sidebar-stats">
+                    <div class="sidebar-stat">
+                        <strong id="sidebarFollowers">0</strong>
+                        <span>Followers</span>
+                    </div>
+                    <div class="sidebar-stat">
+                        <strong id="sidebarFollowing">0</strong>
+                        <span>Following</span>
+                    </div>
+                </div>
+            </div>
+
+<nav class="sidebar-nav">
+    <a href="feed.html" class="sidebar-link active">
+        <i class="fas fa-home"></i> <span>Feed</span>
+    </a>
+    <a href="profile.html" class="sidebar-link">
+        <i class="fas fa-user"></i> <span>Profile</span>
+    </a>
+    <a href="#" class="sidebar-link" onclick="openSettingsModal()">
+        <i class="fas fa-cog"></i> <span>Edit Profile</span>
+    </a>
+    <a href="#" class="sidebar-link" onclick="api.logout()">
+        <i class="fas fa-sign-out-alt"></i> <span>Logout</span>
+    </a>
+</nav>
+        </aside>
+
+        <!-- Feed Center -->
+        <section class="feed-center">
+            <!-- Create Post -->
+            <div class="create-post-card">
+                <form id="createPostForm">
+                    <div class="create-post-top">
+                        <img src="" alt="Avatar" id="postAvatar" class="create-post-avatar">
+                        <textarea id="postContent" placeholder="What's on your mind?" rows="1" maxlength="2000"></textarea>
+                    </div>
+                    <div id="imagePreview" data-image=""></div>
+                    <div class="create-post-bottom">
+                        <div class="create-post-actions">
+                            <label class="post-action-btn">
+                                <i class="fas fa-image"></i>
+                                <span>Photo</span>
+                                <input type="file" id="postImageInput" accept="image/*" hidden>
+                            </label>
+                            <span class="char-counter" id="charCounter">0/2000</span>
+                        </div>
+                        <button type="submit" class="post-submit-btn">
+                            <i class="fas fa-paper-plane"></i> Post
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Feed Posts -->
+            <div id="feedPosts">
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading posts...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Sidebar -->
+        <aside class="right-sidebar">
+            <div class="suggestions-card">
+                <h3><i class="fas fa-user-plus"></i> Suggested For You</h3>
+                <div id="suggestionsContainer">
+                    <div class="loading-spinner small">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trending-card">
+                <h3><i class="fas fa-fire"></i> About</h3>
+                <div class="trending-content">
+                    <p>SocialConnect — A full stack social media platform built for CodeAlpha Internship.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Express</span>
+                        <span class="tech-tag">MongoDB</span>
+                        <span class="tech-tag">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+      <!-- Settings / Edit Profile Modal -->
+<div class="modal" id="settingsModal">
+    <div class="modal-overlay" onclick="closeSettingsModal()"></div>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-cog"></i> Edit Profile</h2>
+            <button onclick="closeSettingsModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+
+            <!-- Profile Picture -->
+            <div class="form-group profile-pic-upload">
+                <label>Profile Picture</label>
+                <div class="pic-upload-wrapper">
+                    <img id="settingsAvatar" src="" alt="Preview" class="pic-preview">
+                    <label for="settingsAvatarInput" class="pic-upload-btn">
+                        <i class="fas fa-camera"></i> Upload New Photo
+                    </label>
+                    <input type="file" id="settingsAvatarInput" accept="image/*" hidden>
+                    <small style="color:var(--text-light); font-size:12px;">Max size: 2MB (JPG, PNG)</small>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Full Name</label>
+                <input type="text" id="settingsFullName" placeholder="Your full name">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-pen"></i> Bio</label>
+                <textarea id="settingsBio" placeholder="Tell us about yourself..." rows="3" maxlength="200"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-map-marker-alt"></i> Location</label>
+                <input type="text" id="settingsLocation" placeholder="Your city, country">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-link"></i> Website</label>
+                <input type="url" id="settingsWebsite" placeholder="https://yourwebsite.com">
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancel" onclick="closeSettingsModal()">Cancel</button>
+            <button class="btn-save" onclick="saveSettings()">
+                <i class="fas fa-check"></i> Save Changes
+            </button>
+        </div>
+    </div>
+</div>
+    <script src="js/api.js"></script>
+    <script src="js/feed.js"></script>
+</body>
+</html>
